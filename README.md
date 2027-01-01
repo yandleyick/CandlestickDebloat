@@ -1,18 +1,26 @@
-# CANDLESTICK / Serpentine FPS Guide
+# candlestick / Serpentine FPS Guide
 
-CandlestickDebloat runs my 35 selected tweaks in **Chris Titus Tech’s WinUtil** and prepares a GeForce driver using **TechPowerUp’s NVCleanstall**. Candlestick supplies the preset and PowerShell launcher. The two upstream projects supply the software. [Download the PDF guide](Serpentine-FPS-Guide.pdf).
+I wrote CandlestickDebloat to show the **35 settings** I selected in **Chris Titus Tech’s WinUtil** and the steps I use to prepare a GeForce driver with **TechPowerUp’s NVCleanstall**. You can preview the selections before deciding what to run.
+
+[PDF guide](Serpentine-FPS-Guide.pdf) · [PowerShell launcher](install.ps1) · [WinUtil preset](winutil.json) · [NVIDIA helper](nvidia.ps1)
 
 [All ^jUjU software projects](https://github.com/yandleyick/jUjU-software) · [Creator Toolkit on yandleyick.com](https://yandleyick.com/creator-toolkit/)
 
-## Run CandlestickDebloat
+## Preview the settings
 
-Open **64-bit PowerShell as administrator** on Windows and paste this line. The launcher prints the selections first. Type **APPLY** to begin or press Enter to exit.
+[Download the repository ZIP](https://github.com/yandleyick/CandlestickDebloat/archive/refs/heads/main.zip), extract it and open PowerShell in the folder containing `install.ps1`. You can run the preview as a regular user.
 
 ```powershell
-& ([scriptblock]::Create((irm 'https://raw.githubusercontent.com/yandleyick/CandlestickDebloat/main/install.ps1')))
+.\install.ps1 -Preview
 ```
 
-Append `-Preview` to print the settings without downloading tools or changing the PC. Append `-Mode Windows` for just WinUtil, `-Mode Nvidia` for just the driver, or `-Mode PrepareDriver` to prepare the customized package and stop at NVCleanstall’s **Install** screen.
+The preview lists the WinUtil selections and the driver steps, then exits before downloading tools or changing settings. Use `.\install.ps1 -Mode Windows -Preview` to see just the Windows list. Compare the entries with [the preset](winutil.json) and review the effects below.
+
+If you prefer the one-line preview, [review the current script](https://github.com/yandleyick/CandlestickDebloat/blob/main/install.ps1) first. This command fetches the launcher from the main branch and runs its preview.
+
+```powershell
+& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/yandleyick/CandlestickDebloat/main/install.ps1'))) -Preview
+```
 
 ## Before applying the Windows preset
 
@@ -64,6 +72,19 @@ WinUtil runs the selected tweaks under release **26.11.13**, including its resto
 </details>
 
 The standalone preset can also be imported into WinUtil 26.11.13. [Download winutil.json](winutil.json)
+
+## Run CandlestickDebloat
+
+If you decide to apply a stage, open **64-bit PowerShell as administrator** in the extracted folder. Choose one command. Check the printed selections, then type **APPLY** to start or press **Enter** to exit.
+
+| Command | What runs |
+| --- | --- |
+| `.\install.ps1 -Mode Windows` | Apply all 35 selected WinUtil tweaks. |
+| `.\install.ps1 -Mode PrepareDriver` | Prepare the package and stop at NVCleanstall’s **Install** screen. |
+| `.\install.ps1 -Mode Nvidia` | Prepare the package and open NVIDIA’s interactive installer. |
+| `.\install.ps1` | Run the Windows stage, then the driver stage on a PC with a detected NVIDIA adapter. |
+
+After a change, repeat the same replay or benchmark at the same resolution and graphics settings. Compare the average FPS and 1% lows against your baseline.
 
 ## NVIDIA driver
 
