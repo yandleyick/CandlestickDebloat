@@ -2,7 +2,7 @@
 
 CandlestickDebloat runs my 35 selected tweaks in **Chris Titus Tech’s WinUtil** and prepares a GeForce driver using **TechPowerUp’s NVCleanstall**. Candlestick supplies the preset and PowerShell launcher. The two upstream projects supply the software. [Download the PDF guide](Serpentine-FPS-Guide.pdf).
 
-[All ^jUjU software projects](https://github.com/yandleyick/jUjU-software) · [Creator Toolkit on yandleyick.com](https://yandleyick.com/creator-toolkit/?via=github-fps)
+[All ^jUjU software projects](https://github.com/yandleyick/jUjU-software) · [Creator Toolkit on yandleyick.com](https://yandleyick.com/creator-toolkit/)
 
 ## Run CandlestickDebloat
 
